@@ -10,7 +10,7 @@ final class ModelExamplesServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->booted(static function (): void {
-            ModelExamples::configure();
+            ModelExamples::configure()->inferFromFactories();
         });
     }
 }

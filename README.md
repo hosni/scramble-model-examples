@@ -16,7 +16,7 @@ Factory examples need FakerPHP in that environment. A separate CI build stage ca
 
 ## Configure in PHP
 
-Laravel discovers the package service provider and enables examples from explicitly configured models across all Scramble APIs. Automatic factory discovery remains opt-in. To customize the shared settings, call the API from your application service provider's `boot()` method.
+Laravel discovers the package service provider, which enables factory examples by default across all Scramble APIs. To customize the shared settings, call the API from your application service provider's `boot()` method.
 
 ```php
 use App\Models\ApiToken;
@@ -77,7 +77,7 @@ Use keys that match the schema properties. The generator takes up to the request
 
 ### Factory discovery
 
-Call `->inferFromFactories()` to use an existing model factory when no source is configured. The package defaults to explicitly configured models.
+The package service provider calls `->inferFromFactories()` so an existing model factory is used when no source is configured. Call `->inferFromFactories(false)` to require an explicit factory, provider, or model attribute.
 
 Use a database-free factory definition and named state for documentation. The package reads raw attributes, suppresses expansion of factory-valued attributes, and excludes Eloquent hidden fields from response examples. Hidden fields can supply request examples when the request schema accepts them. PHP inside a factory can still query the database. In particular, avoid `for()`, database lookups, and custom side effects in documentation factories or states. Prefer fixed scalar attributes or a factory sequence for repeatable exports. Use a provider when you need different values for requests and responses.
 

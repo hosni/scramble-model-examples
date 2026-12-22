@@ -34,13 +34,13 @@ final class ModelExamples
                 }
             }
 
-            $configuration = new self;
+            $configuration = self::makeConfiguration();
             $api->documentTransformers->prepend(new ModelExamplesTransformer($configuration, scope: $api));
 
             return $configuration;
         }
 
-        app()->singletonIf(self::class);
+        app()->singletonIf(self::class, static fn (): self => self::makeConfiguration());
         $configuration = app(self::class);
         foreach (Scramble::getConfigurationsInstance()->all() as $apiConfiguration) {
             $hasDefault = false;
@@ -125,6 +125,23 @@ final class ModelExamples
     public function isStrict(): bool
     {
         return $this->strict;
+    }
+
+    /** @internal */
+    public function infersFactories(): bool
+    {
+        return $this->inferFactories;
+    }
+
+    private static function makeConfiguration(): self
+    {
+        $configuration = new self;
+
+        if (app()->resolved(self::class) && app(self::class)->infersFactories()) {
+            $configuration->inferFromFactories();
+        }
+
+        return $configuration;
     }
 
     /** @internal */

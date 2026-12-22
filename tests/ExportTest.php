@@ -8,6 +8,7 @@ use Dedoc\Scramble\ScrambleServiceProvider;
 use Hosni\Scramble\ModelExamples;
 use Hosni\Scramble\ModelExamples\ModelExamplesServiceProvider;
 use Hosni\Scramble\ModelExamples\ModelExamplesTransformer;
+use Hosni\Scramble\ModelExamples\Tests\Fixtures\PlainWidgetController;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\Widget;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\WidgetController;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\WidgetExamples;
@@ -68,6 +69,8 @@ final class ExportTest extends TestCase
             self::assertSame(['Oak widget', 'Pine widget'], $spec['components']['schemas']['StoreWidgetRequest']['properties']['name']['examples']);
         }
 
+        self::assertTrue(ModelExamples::configure()->infersFactories());
+
         $shared = ModelExamples::configure()->useFactory(Widget::class, state: 'forDocumentation', count: 1);
         self::assertSame($shared, ModelExamples::configure());
         self::assertCount(1, array_filter(
@@ -80,6 +83,21 @@ final class ExportTest extends TestCase
         $configured = app(Generator::class)($after);
         self::assertArrayNotHasKey('examples', $excluded['components']['schemas']['StoreWidgetRequest']['properties']['name']);
         self::assertSame(['Oak widget'], $configured['components']['schemas']['StoreWidgetRequest']['properties']['name']['examples']);
+    }
+
+    public function test_models_without_example_attributes_use_their_factory_by_default(): void
+    {
+        $this->configureDatabase();
+        Route::post('/api/plain-widgets', [PlainWidgetController::class, 'store'])->name('plain-widgets.store');
+        $api = Scramble::configure();
+        $api->routes(static fn ($route) => $route->named('plain-widgets.store'));
+        $this->app->register(ModelExamplesServiceProvider::class);
+        ModelExamples::configure($api)->strict();
+
+        $spec = app(Generator::class)($api);
+
+        self::assertSame(['Plain widget'], $spec['components']['schemas']['StorePlainWidgetRequest']['properties']['name']['examples']);
+        self::assertSame(['Plain widget'], $spec['components']['schemas']['PlainWidgetResource']['properties']['name']['examples']);
     }
 
     public function test_factory_state_supplies_request_and_response_examples_without_creating_records(): void

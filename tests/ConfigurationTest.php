@@ -39,6 +39,7 @@ final class ConfigurationTest extends TestCase
 
         self::assertNull($examples->sourceFor(UndeclaredModel::class));
         self::assertInstanceOf(UseFactoryExamples::class, $examples->inferFromFactories()->sourceFor(UndeclaredModel::class));
+        self::assertNull($examples->inferFromFactories(false)->sourceFor(UndeclaredModel::class));
     }
 
     public function test_provider_attributes_select_a_provider_and_count(): void
