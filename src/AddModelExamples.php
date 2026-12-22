@@ -10,6 +10,7 @@ use Dedoc\Scramble\Support\Generator\Types\NumberType;
 use Dedoc\Scramble\Support\Generator\Types\ObjectType;
 use Dedoc\Scramble\Support\Generator\Types\StringType;
 use Dedoc\Scramble\Support\Generator\Types\Type;
+use Hosni\Scramble\ModelExamples;
 use Hosni\Scramble\ModelExamples\Attributes\UseExampleProvider;
 use Hosni\Scramble\ModelExamples\Attributes\UseFactoryExamples;
 use Illuminate\Contracts\Container\Container;

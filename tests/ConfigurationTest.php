@@ -5,7 +5,7 @@ namespace Hosni\Scramble\ModelExamples\Tests;
 use Hosni\Scramble\ModelExamples\Attributes\UseExampleProvider;
 use Hosni\Scramble\ModelExamples\Attributes\UseFactoryExamples;
 use Hosni\Scramble\ModelExamples\Attributes\WithoutInferredExamples;
-use Hosni\Scramble\ModelExamples\ModelExamples;
+use Hosni\Scramble\ModelExamples;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\WidgetExamples;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

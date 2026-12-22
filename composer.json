@@ -18,6 +18,7 @@
     },
     "autoload": {
         "psr-4": {
+            "Hosni\\Scramble\\": "src/",
             "Hosni\\Scramble\\ModelExamples\\": "src/"
         }
     },

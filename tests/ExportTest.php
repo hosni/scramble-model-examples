@@ -5,7 +5,7 @@ namespace Hosni\Scramble\ModelExamples\Tests;
 use Dedoc\Scramble\Generator;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\ScrambleServiceProvider;
-use Hosni\Scramble\ModelExamples\ModelExamples;
+use Hosni\Scramble\ModelExamples;
 use Hosni\Scramble\ModelExamples\ModelExamplesServiceProvider;
 use Hosni\Scramble\ModelExamples\ModelExamplesTransformer;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\Widget;

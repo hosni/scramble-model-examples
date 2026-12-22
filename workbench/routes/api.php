@@ -1,6 +1,6 @@
 <?php
 
-use Hosni\Scramble\ModelExamples\ModelExamples;
+use Hosni\Scramble\ModelExamples;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\WidgetController;
 use Illuminate\Support\Facades\Route;
 

@@ -1,9 +1,10 @@
 <?php
 
-namespace Hosni\Scramble\ModelExamples;
+namespace Hosni\Scramble;
 
 use Dedoc\Scramble\GeneratorConfig;
 use Dedoc\Scramble\Scramble;
+use Hosni\Scramble\ModelExamples\ModelExamplesTransformer;
 use Hosni\Scramble\ModelExamples\Attributes\UseExampleProvider;
 use Hosni\Scramble\ModelExamples\Attributes\UseFactoryExamples;
 use Hosni\Scramble\ModelExamples\Attributes\WithoutInferredExamples;

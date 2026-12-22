@@ -21,7 +21,7 @@ Laravel discovers the package service provider and enables examples from explici
 ```php
 use App\Models\ApiToken;
 use App\Models\Product;
-use Hosni\Scramble\ModelExamples\ModelExamples;
+use Hosni\Scramble\ModelExamples;
 
 ModelExamples::configure()
     ->defaultCount(3)

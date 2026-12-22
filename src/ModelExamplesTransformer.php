@@ -5,6 +5,7 @@ namespace Hosni\Scramble\ModelExamples;
 use Dedoc\Scramble\GeneratorConfig;
 use Dedoc\Scramble\OpenApiContext;
 use Dedoc\Scramble\Support\Generator\OpenApi;
+use Hosni\Scramble\ModelExamples;
 
 /** @internal */
 final readonly class ModelExamplesTransformer

@@ -2,6 +2,7 @@
 
 namespace Hosni\Scramble\ModelExamples;
 
+use Hosni\Scramble\ModelExamples;
 use Illuminate\Support\ServiceProvider;
 
 final class ModelExamplesServiceProvider extends ServiceProvider
