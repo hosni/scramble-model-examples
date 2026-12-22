@@ -1,7 +1,28 @@
 {
     "name": "hosni/scramble-model-examples",
     "description": "Generate OpenAPI examples in Scramble from Laravel model factories and custom example providers.",
+    "license": "MIT",
     "type": "library",
+    "keywords": [
+        "laravel",
+        "scramble",
+        "openapi",
+        "examples",
+        "factories",
+        "documentation"
+    ],
+    "authors": [
+        {
+            "name": "Hossein Hosni",
+            "email": "hosni.hossein@gmail.com",
+            "homepage": "https://github.com/hosni"
+        }
+    ],
+    "homepage": "https://hosni.github.io/scramble-model-examples/",
+    "support": {
+        "issues": "https://github.com/hosni/scramble-model-examples/issues",
+        "source": "https://github.com/hosni/scramble-model-examples"
+    },
     "require": {
         "php": "^8.2",
         "dedoc/scramble": "^0.13.32",
