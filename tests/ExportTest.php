@@ -6,6 +6,8 @@ use Dedoc\Scramble\Generator;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\ScrambleServiceProvider;
 use Hosni\Scramble\ModelExamples\ModelExamples;
+use Hosni\Scramble\ModelExamples\ModelExamplesServiceProvider;
+use Hosni\Scramble\ModelExamples\ModelExamplesTransformer;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\Widget;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\WidgetController;
 use Hosni\Scramble\ModelExamples\Tests\Fixtures\WidgetExamples;
@@ -51,6 +53,33 @@ final class ExportTest extends TestCase
 
         self::assertSame(['Oak widget', 'Pine widget'], $scopedSpec['components']['schemas']['StoreWidgetRequest']['properties']['name']['examples']);
         self::assertArrayNotHasKey('examples', $defaultSpec['components']['schemas']['StoreWidgetRequest']['properties']['name']);
+    }
+
+    public function test_service_provider_enables_examples_and_keeps_one_effective_configuration_per_api(): void
+    {
+        $this->configureDatabase();
+        Route::post('/api/widgets', [WidgetController::class, 'store'])->name('widgets.store');
+        $before = Scramble::registerApi('widgets-before-provider');
+
+        $this->app->register(ModelExamplesServiceProvider::class);
+        $after = Scramble::registerApi('widgets-after-provider');
+        foreach ([$before, $after] as $api) {
+            $spec = app(Generator::class)($api);
+            self::assertSame(['Oak widget', 'Pine widget'], $spec['components']['schemas']['StoreWidgetRequest']['properties']['name']['examples']);
+        }
+
+        $shared = ModelExamples::configure()->useFactory(Widget::class, state: 'forDocumentation', count: 1);
+        self::assertSame($shared, ModelExamples::configure());
+        self::assertCount(1, array_filter(
+            $after->documentTransformers->all(),
+            static fn ($transformer): bool => $transformer instanceof ModelExamplesTransformer,
+        ));
+
+        ModelExamples::configure($before)->exclude(Widget::class);
+        $excluded = app(Generator::class)($before);
+        $configured = app(Generator::class)($after);
+        self::assertArrayNotHasKey('examples', $excluded['components']['schemas']['StoreWidgetRequest']['properties']['name']);
+        self::assertSame(['Oak widget'], $configured['components']['schemas']['StoreWidgetRequest']['properties']['name']['examples']);
     }
 
     public function test_factory_state_supplies_request_and_response_examples_without_creating_records(): void

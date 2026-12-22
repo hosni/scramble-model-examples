@@ -26,6 +26,13 @@
             "Hosni\\Scramble\\ModelExamples\\Tests\\": "tests/"
         }
     },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Hosni\\Scramble\\ModelExamples\\ModelExamplesServiceProvider"
+            ]
+        }
+    },
     "scripts": {
         "test": "phpunit"
     }
