@@ -1,0 +1,5 @@
+laravel: '@testbench'
+
+workbench:
+  discovers:
+    api: true
